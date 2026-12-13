@@ -1,4 +1,4 @@
-"""Room codes: the list a destination is chosen from and OCR text is checked against."""
+"""Room codes: the list OCR text is checked against."""
 
 from __future__ import annotations
 
@@ -11,7 +11,7 @@ from pathlib import Path
 # The web app's zone registry is the single source of room codes.
 DEFAULT_ROOMS_FILE = Path(__file__).resolve().parents[2] / "data" / "zones.json"
 
-# Codes such as K1B, L1C, M3CD, LDA. Must match ROOM_CODE in src/lib/rooms.ts.
+# Codes such as K1B, L1C, M3CD, LDA.
 ROOM_CODE = re.compile(r"^(?:[A-Z]\d[A-Z]{1,2}|LD[AB])$")
 
 
@@ -87,13 +87,3 @@ def match_room(token: str, rooms: frozenset[str]) -> str | None:
         if candidate in rooms:
             return candidate
     return None
-
-
-def is_near_miss(token: str, destination: str) -> bool:
-    """True if the token is one edit away from the destination."""
-    if abs(len(token) - len(destination)) > 1:
-        return False
-    if len(token) == len(destination):
-        return sum(a != b for a, b in zip(token, destination)) == 1
-    short, long = sorted((token, destination), key=len)
-    return any(long[:i] + long[i + 1 :] == short for i in range(len(long)))

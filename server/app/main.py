@@ -11,7 +11,7 @@ from contextlib import asynccontextmanager
 from dataclasses import asdict
 
 import numpy as np
-from fastapi import FastAPI, File, Form, Header, HTTPException, Request, UploadFile
+from fastapi import FastAPI, File, Header, HTTPException, Request, UploadFile
 from PIL import Image, ImageOps
 
 from .ocr import PaddleReader
@@ -59,7 +59,6 @@ def health() -> dict[str, str]:
 def read(
     request: Request,
     image: UploadFile = File(),
-    destination: str = Form(),
     x_api_key: str | None = Header(default=None),
 ) -> dict:
     expected = os.environ.get("SIGN_API_KEY")
@@ -67,10 +66,6 @@ def read(
         raise HTTPException(401, "bad API key")
 
     state = request.app.state
-    destination = destination.strip().upper()
-    if destination not in state.rooms:
-        raise HTTPException(422, "unknown room")
-
     data = image.file.read(MAX_UPLOAD_BYTES + 1)
     if len(data) > MAX_UPLOAD_BYTES:
         raise HTTPException(413, "image too large")
@@ -78,5 +73,5 @@ def read(
 
     started = time.perf_counter()
     with _lock:
-        reading = read_sign(pixels, destination, state.rooms, state.reader, state.fallback)
-    return {**asdict(reading), "ms": round((time.perf_counter() - started) * 1000)}
+        items = read_sign(pixels, state.rooms, state.reader, state.fallback)
+    return {"items": [asdict(item) for item in items], "ms": round((time.perf_counter() - started) * 1000)}

@@ -119,7 +119,7 @@
     },
     "signs": {
       "title": "Baca arah",
-      "body": "Foto papan petunjuk, dengar arahnya"
+      "body": "Arahkan kamera, dengar isi papan"
     }
   },
   "needs": {
@@ -563,26 +563,25 @@
   },
   "signs": {
     "title": "Baca arah",
-    "intro": "Pilih ruang tujuan, lalu foto papan petunjuk arah.",
-    "destination": "Ruang tujuan",
-    "destinationPlaceholder": "Pilih ruang",
-    "chooseFirst": "Pilih ruang tujuan dulu.",
+    "intro": "Arahkan kamera ke papan petunjuk. Isinya dibacakan otomatis.",
+    "ready": "Kamera aktif. Arahkan ke papan petunjuk.",
+    "paused": "Dijeda.",
+    "pause": "Jeda",
+    "resume": "Lanjutkan",
+    "tapForSound": "Ketuk untuk suara",
     "takePhoto": "Ambil foto",
-    "choosePhoto": "Pilih foto",
-    "reading": "Membaca papan...",
+    "choosePhoto": "Baca dari foto",
+    "reading": "Membaca...",
+    "nothing": "Belum ada tulisan terbaca.",
+    "unreadable": "Tidak ada tulisan yang terbaca.",
+    "unsureDirection": "arah tidak pasti",
     "cameraStarting": "Menyalakan kamera...",
-    "cameraOff": "Kamera langsung tidak tersedia. Tombol Ambil foto akan membuka kamera ponsel.",
+    "cameraOff": "Kamera langsung tidak tersedia. Ketuk untuk membuka kamera ponsel.",
     "repeat": "Ulangi",
     "voice": "Suara",
     "safety": "Aplikasi hanya membacakan isi papan. Aplikasi tidak memeriksa apakah jalan aman.",
-    "serviceError": "Layanan pembaca tidak dapat dihubungi. Coba lagi.",
+    "serviceError": "Layanan pembaca tidak dapat dihubungi.",
     "noVoice": "Perangkat atau browser ini tidak punya suara Bahasa Indonesia, jadi hasil tidak diucapkan. Coba Chrome atau Edge, atau pasang suara Indonesia.",
-    "result": {
-      "found": "{room}, {direction}.",
-      "unsure": "Tidak yakin. Foto lagi lebih dekat, lurus menghadap papan.",
-      "not_found": "{room} tidak saya temukan di papan ini. Tidak ada arah.",
-      "unreadable": "Tidak yakin. Kode ruang tidak terbaca. Silakan foto lagi."
-    },
     "directions": {
       "left": "ke kiri",
       "right": "ke kanan",

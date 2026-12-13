@@ -1,27 +1,33 @@
-"""Find the destination on the sign and the arrow that belongs to it.
+"""Turn the text and arrows found in a picture into the lines to read out.
 
-The rule throughout: a doubtful room or arrow gives "unsure", never a guess.
+The rule throughout: a doubtful code is left out and a doubtful arrow is
+reported as unsure. A direction is never guessed.
 """
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+import re
+from dataclasses import dataclass
 
 from .arrows import Arrow
-from .rooms import TextBox, Token, is_near_miss, match_room, split_tokens
+from .rooms import TextBox, Token, match_room, split_tokens
 
-MIN_TEXT_SCORE = 0.75
+# Room codes are checked against the room list, so they need less certainty
+# than other words, which nothing can check.
+MIN_CODE_SCORE = 0.75
+MIN_WORD_SCORE = 0.90
 # A second arrow this close to as near as the first makes the pairing ambiguous.
 AMBIGUOUS_GAP_RATIO = 1.3
+# Enough for a direction sign, without reading a whole poster aloud.
+MAX_ITEMS = 8
 
 
 @dataclass(frozen=True)
-class Reading:
-    status: str  # found | unsure | not_found | unreadable
-    room: str
+class Item:
+    label: str
+    kind: str  # room | text
     direction: str | None = None
-    reason: str | None = None
-    rooms_seen: list[str] = field(default_factory=list)
+    unsure: bool = False  # there may be an arrow, but which way is not certain
 
 
 def _inside_word(arrow: Arrow, words: list[Token]) -> bool:
@@ -42,43 +48,49 @@ def _gap(token: Token, arrow: Arrow) -> float:
     return max(0.0, arrow.x0 - token.x1, token.x0 - arrow.x1)
 
 
-def _pair(token: Token, arrows: list[Arrow]) -> tuple[str | None, str | None]:
-    """Return (direction, None) or (None, reason it is doubtful)."""
+def _pair(token: Token, arrows: list[Arrow]) -> tuple[str | None, bool]:
+    """Return (direction, unsure) from the nearest arrow in the token's row."""
     row = sorted((a for a in arrows if _same_row(token, a)), key=lambda a: _gap(token, a))
     if not row:
-        return None, "no_arrow"
+        return None, False
     nearest = row[0]
     if nearest.doubtful:
-        return None, "doubtful_arrow"
+        return None, True
     limit = _gap(token, nearest) * AMBIGUOUS_GAP_RATIO + token.height * 0.5
     if any(a.direction != nearest.direction and _gap(token, a) <= limit for a in row[1:]):
-        return None, "two_arrows"
-    return nearest.direction, None
+        return None, True
+    return nearest.direction, False
 
 
-def decide(destination: str, boxes: list[TextBox], arrows: list[Arrow], rooms: frozenset[str]) -> Reading:
+def read_lines(boxes: list[TextBox], arrows: list[Arrow], rooms: frozenset[str]) -> list[Item]:
+    """Room codes and other words with their arrows, top to bottom."""
     words = [t for box in boxes for t in split_tokens(box) if len(t.text) >= 2]
-    matches = [(match_room(word.text, rooms), word) for word in words]
-    seen = sorted({code for code, _ in matches if code})
-    hits = [word for code, word in matches if code == destination]
-
-    def reply(status: str, direction: str | None = None, reason: str | None = None) -> Reading:
-        return Reading(status, destination, direction, reason, seen)
-
-    if not hits:
-        if any(code is None and is_near_miss(word.text, destination) for code, word in matches):
-            return reply("unsure", reason="unclear_room")
-        return reply("not_found" if seen else "unreadable")
-
-    if any(hit.score < MIN_TEXT_SCORE for hit in hits):
-        return reply("unsure", reason="unclear_room")
-
     arrows = [a for a in arrows if not _inside_word(a, words)]
-    paired = [_pair(hit, arrows) for hit in hits]
-    for _, reason in paired:
-        if reason:
-            return reply("unsure", reason=reason)
-    directions = {direction for direction, _ in paired}
-    if len(directions) > 1:
-        return reply("unsure", reason="conflict")
-    return reply("found", directions.pop())
+
+    found: list[tuple[float, float, Item]] = []
+
+    def add(label: str, kind: str, token: Token) -> None:
+        direction, unsure = _pair(token, arrows)
+        found.append((token.cy, token.x0, Item(label, kind, direction, unsure)))
+
+    for box in boxes:
+        codes = [(code, t) for t in split_tokens(box) if (code := match_room(t.text, rooms))]
+        for code, token in codes:
+            if token.score >= MIN_CODE_SCORE:
+                add(code, "room", token)
+        if codes:
+            continue
+        # Drop arrow characters the OCR may have read as punctuation.
+        label = re.sub(r"^[^\w]+|[^\w)]+$", "", box.text)
+        if box.score >= MIN_WORD_SCORE and sum(c.isalnum() for c in label) >= 3 and any(map(str.isalpha, label)):
+            add(label, "text", Token(label, box.score, box.x0, box.y0, box.x1, box.y1))
+
+    items: dict[str, Item] = {}
+    for _, _, item in sorted(found, key=lambda entry: entry[:2]):
+        earlier = items.get(item.label)
+        if earlier is None:
+            items[item.label] = item
+        elif earlier.direction != item.direction:
+            # Listed twice with different arrows.
+            items[item.label] = Item(item.label, item.kind, None, True)
+    return list(items.values())[:MAX_ITEMS]

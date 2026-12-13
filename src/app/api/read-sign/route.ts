@@ -1,5 +1,4 @@
 import { NextResponse } from 'next/server';
-import { ROOM_CODE } from '@/lib/rooms';
 
 /**
  * Passes a sign photo to the reading server (server/), so that its address and
@@ -15,16 +14,12 @@ const fail = (status: number, error: string) => NextResponse.json({ error }, { s
 export async function POST(request: Request) {
   const form = await request.formData().catch(() => null);
   const image = form?.get('image');
-  const destination = form?.get('destination');
 
-  if (!(image instanceof File) || typeof destination !== 'string' || !ROOM_CODE.test(destination)) {
-    return fail(400, 'bad_request');
-  }
+  if (!(image instanceof File)) return fail(400, 'bad_request');
   if (image.size > MAX_BYTES) return fail(413, 'too_large');
 
   const body = new FormData();
   body.set('image', image, 'sign.jpg');
-  body.set('destination', destination);
 
   const base = process.env.SIGN_API_URL ?? 'http://127.0.0.1:8000';
   const key = process.env.SIGN_API_KEY;

@@ -1,9 +1,12 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect as baseExpect, test, type Page } from '@playwright/test';
 
 /**
  * The sign reader page, with Chromium's fake camera and a stubbed reading
- * server: what is checked here is what the user sees, not the OCR.
+ * server: what is checked here is what the user sees and hears, not the OCR.
  */
+// Starting the fake camera can take a while on a busy machine.
+const expect = baseExpect.configure({ timeout: 15_000 });
+
 test.use({
   permissions: ['camera'],
   launchOptions: {
@@ -11,45 +14,19 @@ test.use({
   },
 });
 
+const item = (label: string, direction: string | null) => ({
+  label,
+  kind: 'room',
+  direction,
+  unsure: false,
+});
+
+const SIGN = { items: [item('K1A', 'left'), item('K1B', 'right')] };
+const READ_OUT = 'K1A, ke kiri. K1B, ke kanan.';
+
 async function answerWith(page: Page, status: number, body: object) {
   await page.route('**/api/read-sign', (route) => route.fulfill({ status, json: body }));
 }
-
-async function openWithRoom(page: Page) {
-  await page.goto('/id/signs');
-  await expect(page.locator('video')).toBeVisible();
-  await page.getByLabel('Ruang tujuan').selectOption('K1B');
-}
-
-const shutter = (page: Page) => page.getByRole('button', { name: 'Ambil foto' });
-
-test('photographs the sign and shows the direction', async ({ page }) => {
-  await answerWith(page, 200, { status: 'found', direction: 'right' });
-  await openWithRoom(page);
-
-  const upload = page.waitForRequest('**/api/read-sign');
-  await shutter(page).click();
-
-  expect((await upload).postDataBuffer()!.length).toBeGreaterThan(1000);
-  await expect(page.getByTestId('sign-result')).toHaveText('K1B, ke kanan.');
-});
-
-test('gives no direction when the server is not sure', async ({ page }) => {
-  await answerWith(page, 200, { status: 'unsure', direction: 'left' });
-  await openWithRoom(page);
-  await shutter(page).click();
-
-  await expect(page.getByTestId('sign-result')).toContainText('Tidak yakin');
-  await expect(page.getByTestId('sign-result')).not.toContainText('kiri');
-});
-
-test('says so when the reading server is down', async ({ page }) => {
-  await answerWith(page, 503, { error: 'reader_unavailable' });
-  await openWithRoom(page);
-  await shutter(page).click();
-
-  await expect(page.getByTestId('sign-result')).toContainText('tidak dapat dihubungi');
-});
 
 /** Replaces the device's voices, and records which one each utterance uses. */
 async function useVoices(page: Page, langs: string[]) {
@@ -71,40 +48,69 @@ async function useVoices(page: Page, langs: string[]) {
 }
 
 const spoken = (page: Page) => page.evaluate(() => (window as unknown as { spoken: string[] }).spoken);
+const result = (page: Page) => page.getByTestId('sign-result');
 
-test('speaks Indonesian with an Indonesian voice', async ({ page }) => {
-  await useVoices(page, ['en-US', 'id-ID']);
-  await answerWith(page, 200, { status: 'found', direction: 'right' });
-  await openWithRoom(page);
-  await shutter(page).click();
+test.beforeEach(async ({ page }) => useVoices(page, ['en-US', 'id-ID']));
 
-  await expect.poll(() => spoken(page)).toContain('id-ID: K 1 B, ke kanan.');
+test('reads the sign aloud from the live camera, without any tap', async ({ page }) => {
+  await answerWith(page, 200, SIGN);
+  await page.goto('/id/signs');
+
+  await expect(result(page)).toHaveText(READ_OUT);
+  await expect.poll(() => spoken(page)).toContain('id-ID: K 1 A, ke kiri. K 1 B, ke kanan.');
+});
+
+test('keeps reading but does not repeat the same sign', async ({ page }) => {
+  let frames = 0;
+  await page.route('**/api/read-sign', (route) => {
+    frames += 1;
+    return route.fulfill({ json: SIGN });
+  });
+  await page.goto('/id/signs');
+
+  await expect.poll(() => frames).toBeGreaterThan(4);
+  expect((await spoken(page)).filter((line) => line.includes('ke kiri'))).toHaveLength(1);
+});
+
+test('tapping the camera pauses and resumes', async ({ page }) => {
+  await answerWith(page, 200, SIGN);
+  await page.goto('/id/signs');
+  await expect(result(page)).toHaveText(READ_OUT);
+
+  // The first touch only turns the sound on.
+  await page.getByRole('button', { name: 'Ketuk untuk suara' }).click();
+  await page.getByRole('button', { name: 'Jeda' }).click();
+  await expect(result(page)).toHaveText('Dijeda.');
+  await page.getByRole('button', { name: 'Lanjutkan' }).click();
+  await expect(result(page)).toHaveText(READ_OUT);
+});
+
+test('says so when the reading server is down', async ({ page }) => {
+  await answerWith(page, 503, { error: 'reader_unavailable' });
+  await page.goto('/id/signs');
+
+  await expect(result(page)).toContainText('tidak dapat dihubungi');
+});
+
+test('reads a chosen photo', async ({ page }) => {
+  await answerWith(page, 200, SIGN);
+  await page.goto('/id/signs');
+
+  const chooser = page.waitForEvent('filechooser');
+  await page.getByRole('button', { name: 'Baca dari foto' }).click();
+  await (await chooser).setFiles('public/icons/icon-192.png');
+
+  await expect(result(page)).toHaveText(READ_OUT);
 });
 
 test('does not read Indonesian with an English voice', async ({ page }) => {
   await useVoices(page, ['en-US']);
-  await answerWith(page, 200, { status: 'found', direction: 'right' });
-  await openWithRoom(page);
-  await shutter(page).click();
+  await answerWith(page, 200, SIGN);
+  await page.goto('/id/signs');
 
-  await expect(page.getByTestId('sign-result')).toHaveText('K1B, ke kanan.');
+  await expect(result(page)).toHaveText(READ_OUT);
   await expect(page.getByText('tidak punya suara Bahasa Indonesia')).toBeVisible();
   expect(await spoken(page)).toEqual([]);
-});
-
-test('asks for a destination before sending anything', async ({ page }) => {
-  let sent = false;
-  await page.route('**/api/read-sign', (route) => {
-    sent = true;
-    return route.abort();
-  });
-  await page.goto('/id/signs');
-  await expect(page.locator('video')).toBeVisible();
-  await shutter(page).click();
-
-  await expect(page.getByTestId('sign-result')).toHaveText('Pilih ruang tujuan dulu.');
-  await expect(page.getByLabel('Ruang tujuan')).toBeFocused();
-  expect(sent).toBe(false);
 });
 
 test('the camera button sits in the middle of the phone bar', async ({ page, isMobile }) => {

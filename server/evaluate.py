@@ -3,8 +3,8 @@
     python evaluate.py eval-photos
 
 The folder holds the photos and labels.csv with the columns
-file,destination,direction. Leave direction empty when the destination is not on
-the sign, so that any announced direction counts as wrong.
+file,destination,direction: one row per room to check. Leave direction empty when
+the room is not on the sign, so that any announced direction counts as wrong.
 """
 
 from __future__ import annotations
@@ -34,20 +34,22 @@ def main(folder: Path) -> None:
         room, expected = row["destination"].strip().upper(), row["direction"].strip().lower() or None
         image = decode_image((folder / row["file"]).read_bytes())
         started = time.perf_counter()
-        reading = read_sign(image, room, rooms, reader)
+        items = read_sign(image, rooms, reader)
         times.append(time.perf_counter() - started)
+        item = next((i for i in items if i.label == room), None)
+        direction = item.direction if item else None
 
         if expected:
             code_total += 1
-            code_read += room in reading.rooms_seen
+            code_read += item is not None
             with_arrow += 1
-            correct += reading.direction == expected
-        announced_wrong = reading.direction is not None and reading.direction != expected
+            correct += direction == expected
+        announced_wrong = direction is not None and direction != expected
         wrong += announced_wrong
-        if announced_wrong or (expected and reading.direction != expected):
+        if announced_wrong or (expected and direction != expected):
             failures.append(
-                f"  {row['file']}: {room} expected {expected}, got {reading.status}"
-                f" {reading.direction or reading.reason or ''}"
+                f"  {row['file']}: {room} expected {expected}, got"
+                f" {direction or ('not read' if not item else 'no direction')}"
             )
 
     def rate(part: int, whole: int) -> str:

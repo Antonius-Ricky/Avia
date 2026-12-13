@@ -1,8 +1,7 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { SignReader } from '@/components/sign-reader';
-import { roomGroups } from '@/lib/rooms';
 
-/** BacaRuang: photograph a direction sign and hear which way the chosen room is. */
+/** BacaRuang: point the camera at a direction sign and hear what it shows. */
 export default async function SignsPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
@@ -14,7 +13,7 @@ export default async function SignsPage({ params }: { params: Promise<{ locale: 
         <h1 className="text-2xl font-extrabold text-blue-950">{t('title')}</h1>
         <p className="mt-1 text-sm text-muted">{t('intro')}</p>
       </div>
-      <SignReader groups={roomGroups(locale)} locale={locale} />
+      <SignReader locale={locale} />
     </div>
   );
 }

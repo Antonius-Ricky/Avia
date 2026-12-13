@@ -119,7 +119,7 @@
     },
     "signs": {
       "title": "Read a sign",
-      "body": "Photograph a sign, hear the direction"
+      "body": "Point the camera, hear the sign"
     }
   },
   "needs": {
@@ -563,26 +563,25 @@
   },
   "signs": {
     "title": "Read a sign",
-    "intro": "Choose your room, then photograph the direction sign.",
-    "destination": "Destination room",
-    "destinationPlaceholder": "Choose a room",
-    "chooseFirst": "Choose a destination room first.",
+    "intro": "Point the camera at a direction sign. It is read out automatically.",
+    "ready": "Camera on. Point it at a sign.",
+    "paused": "Paused.",
+    "pause": "Pause",
+    "resume": "Resume",
+    "tapForSound": "Tap for sound",
     "takePhoto": "Take photo",
-    "choosePhoto": "Choose photo",
-    "reading": "Reading the sign...",
+    "choosePhoto": "Read a photo",
+    "reading": "Reading...",
+    "nothing": "No text can be read yet.",
+    "unreadable": "No text could be read.",
+    "unsureDirection": "direction not certain",
     "cameraStarting": "Starting the camera...",
-    "cameraOff": "Live camera is unavailable. Take photo opens your phone's camera.",
+    "cameraOff": "Live camera is unavailable. Tap to open your phone's camera.",
     "repeat": "Repeat",
     "voice": "Voice",
     "safety": "This only reads what the sign shows. It does not check whether the path is safe.",
-    "serviceError": "The sign reading service cannot be reached. Try again.",
+    "serviceError": "The sign reading service cannot be reached.",
     "noVoice": "This device or browser has no English voice, so the result is not spoken. Try Chrome or Edge, or install an English voice.",
-    "result": {
-      "found": "{room}, {direction}.",
-      "unsure": "Not sure. Take another photo, closer and facing the sign.",
-      "not_found": "I did not find {room} on this sign. No direction.",
-      "unreadable": "Not sure. No room code could be read. Please take another photo."
-    },
     "directions": {
       "left": "to the left",
       "right": "to the right",

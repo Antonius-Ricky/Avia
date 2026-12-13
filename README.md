@@ -54,9 +54,11 @@ Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
 
 ## Sign reader (BacaRuang)
 
-`/id/signs` lets a visually impaired user choose a room, photograph a direction sign and hear which way it points. It uses no LLM. The full brief is in [docs/BacaRuang-brief.md](docs/BacaRuang-brief.md).
+`/id/signs` is for a visually impaired user. The camera runs live, and whatever is on a sign is read aloud with its direction, such as "K1B, ke kanan". There is nothing to choose and no shutter to press. It uses no LLM.
 
-The photo goes from the browser to `/api/read-sign`, which passes it to a Python server in `server/`. PaddleOCR reads the room codes, OpenCV shape matching reads the arrows, and each code takes the nearest arrow in its row. Anything doubtful is answered with "not sure". Photos are not saved.
+Frames go from the browser to `/api/read-sign`, which passes them to a Python server in `server/`. PaddleOCR reads the text, OpenCV shape matching reads the arrows, and each line takes the nearest arrow in its row. Only what two frames in a row agree on is spoken. A doubtful arrow is read as "direction not certain". Frames are not saved.
+
+This differs from the [project brief](docs/BacaRuang-brief.md), which has the user choose a destination and take a single photo.
 
 ### Run it
 
@@ -99,11 +101,13 @@ In `labels.csv`, `direction` is `left`, `right`, `up`, `down`, `up-left`, `up-ri
 ### Known limits
 
 - Tested only on computer-drawn signs. Accuracy on real photos is unmeasured, and the thresholds in `server/app/arrows.py` will likely need tuning.
-- One arrow above a column of rooms is answered with "not sure", because pairing is by row.
-- Ranges such as "K1A - K1F" are not expanded: K1B is reported as not found.
+- It takes about 5 seconds of holding still before a sign is spoken, on a laptop CPU.
+- Any clear text is read, not only direction signs. At most 8 lines are read at a time.
+- One arrow above a column of rooms is applied to none of them, because pairing is by row.
+- Ranges such as "K1A - K1F" are read as the two rooms named, not the ones between.
 - Plain triangles and double chevrons are not read as arrows.
-- Speech uses the device's own voices. Without an Indonesian one the result is shown and passed to the screen reader, not spoken.
 - In a row with arrows at both ends, a missed arrow could make the other one be chosen. Check this case in the evaluation photos.
+- Speech uses the device's own voices. Without an Indonesian one the result is shown and passed to the screen reader, not spoken.
 
 ## Design tokens
 
