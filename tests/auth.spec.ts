@@ -25,7 +25,8 @@ test('navigation follows the signed-in role', async ({ page, isMobile }) => {
     await page.getByRole('button', { name }).click();
     // Wait for the server action's redirect to land before doing anything
     // else, otherwise the sign-in POST can be cancelled mid-flight.
-    await expect(page).toHaveURL(/\/id$/);
+    // Guards land on their queue, everyone else on the home screen.
+    await expect(page).toHaveURL(/\/id(\/guard)?$/);
 
     // Below the lg breakpoint the sidebar is display:none, so nav links are
     // not in the accessibility tree until the drawer is opened. Reload first:

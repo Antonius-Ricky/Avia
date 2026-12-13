@@ -1,7 +1,7 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { ZoneBrowser } from '@/components/zone-browser';
 import { SimulatedWifi } from '@/components/simulated-wifi';
-import { blockedZoneIds } from '@/lib/facilities';
+import { blockedZoneIds, facilities } from '@/lib/facilities';
 import { resolveLocation } from '@/lib/location';
 import {
   findApEntry,
@@ -15,8 +15,15 @@ import {
   zoneFullName,
 } from '@/lib/zones';
 
-export default async function MapPage({ params }: { params: Promise<{ locale: string }> }) {
+export default async function MapPage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ locale: string }>;
+  searchParams: Promise<{ from?: string; to?: string }>;
+}) {
   const { locale } = await params;
+  const { from, to } = await searchParams;
   setRequestLocale(locale);
   const t = await getTranslations('map');
 
@@ -57,6 +64,13 @@ export default async function MapPage({ params }: { params: Promise<{ locale: st
         points={listPoints()}
         apByZone={apByZone}
         blockedIds={blockedZoneIds()}
+        facilityStatus={Object.fromEntries(facilities.map((item) => [item.id, item.status]))}
+        facilityNames={Object.fromEntries(
+          facilities.map((item) => [item.id, locale === 'en' ? item.nameEn : item.nameId]),
+        )}
+        detectedId={resolved.zone?.id ?? null}
+        initialFrom={from ?? null}
+        initialTo={to ?? null}
         aside={<SimulatedWifi groups={groups} current={current} locale={locale} />}
       />
     </div>

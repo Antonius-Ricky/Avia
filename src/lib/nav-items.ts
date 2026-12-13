@@ -73,7 +73,7 @@ export const navGroupOrder: NavGroup[] = ['assist', 'operations', 'building', 'a
  * demo, not access control: the routes themselves are not gated.
  */
 const byRole: Record<Role, NavKey[]> = {
-  user: ['home', 'help', 'sos', 'signs', 'requests', 'map', 'navigation', 'facilities', 'report', 'profile'],
+  user: ['home', 'help', 'sos', 'signs', 'requests', 'map', 'facilities', 'report', 'profile'],
   guard: ['home', 'guard', 'map', 'facilities', 'report'],
   control_room: ['home', 'guard', 'admin', 'map', 'facilities'],
   admin: ['home', 'admin', 'adminZones', 'map', 'facilities', 'report'],

@@ -13,6 +13,7 @@ const routes = [
   '/sos',
   '/signs',
   '/map',
+  '/map?from=ld-poliklinik&to=k3c',
   '/admin/zones',
   '/p/qr-l3-lift-barat',
   '/requests',

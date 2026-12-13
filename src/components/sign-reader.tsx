@@ -70,6 +70,7 @@ export function SignReader({ locale }: { locale: string }) {
   const [message, setMessage] = React.useState<Message | null>(null);
   const { message: announcement, announce } = useAnnouncer();
   const photoBusy = React.useRef(false);
+  const photoChosen = React.useRef(false);
 
   /** Speaks the message, or hands it to the screen reader when voice is off. */
   function say(next: Message, keepOnScreen = true) {
@@ -144,6 +145,8 @@ export function SignReader({ locale }: { locale: string }) {
         await video.play();
         if (cancelled) return;
         setCamera('on');
+        // The camera can finish starting after a photo was chosen; keep its result.
+        if (photoChosen.current) return;
         latest.current.say(info(latest.current.t('ready')));
       } catch {
         stop();
@@ -217,6 +220,7 @@ export function SignReader({ locale }: { locale: string }) {
     setPaused(true);
     setNeedsTap(false);
     photoBusy.current = true;
+    photoChosen.current = true;
     say(info(t('reading')));
 
     try {

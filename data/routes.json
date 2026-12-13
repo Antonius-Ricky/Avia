@@ -1,0 +1,63 @@
+{
+  "comment": "Walkways for route finding, ESTIMATED from the floor plans: corridor lines are [x1, y1, x2, y2] in the plans' 940x700 space, horizontal or vertical. They, and which ground-floor stair leads to which stair above, need checking on site.",
+  "corridors": {
+    "ld": [
+      [60, 100, 865, 100],
+      [176, 252, 650, 252],
+      [176, 305, 865, 305],
+      [176, 394, 670, 394],
+      [176, 480, 670, 480],
+      [40, 625, 915, 625],
+      [86, 100, 86, 625],
+      [176, 100, 176, 625],
+      [478, 252, 478, 480],
+      [650, 100, 650, 305],
+      [674, 305, 674, 394],
+      [745, 305, 745, 625],
+      [865, 100, 865, 625]
+    ],
+    "l1": [
+      [25, 60, 145, 60],
+      [25, 60, 25, 330],
+      [145, 60, 145, 478],
+      [145, 121, 692, 121],
+      [145, 182, 692, 182],
+      [145, 306, 692, 306],
+      [145, 478, 692, 478],
+      [692, 104, 692, 478],
+      [692, 104, 812, 104]
+    ],
+    "l2": [
+      [245, 92, 245, 490],
+      [245, 163, 755, 163],
+      [245, 221, 810, 221],
+      [245, 326, 810, 326],
+      [245, 490, 810, 490],
+      [810, 221, 810, 490],
+      [792, 119, 792, 221],
+      [750, 119, 898, 119]
+    ],
+    "l3": [
+      [180, 38, 180, 470],
+      [180, 122, 714, 122],
+      [180, 185, 714, 185],
+      [180, 292, 714, 292],
+      [180, 460, 714, 460],
+      [714, 96, 714, 470],
+      [714, 96, 832, 96],
+      [832, 96, 832, 160]
+    ]
+  },
+  "connectors": [
+    { "kind": "lift", "facility": "lift-barat", "zones": ["l1-lift-barat", "l2-lift-barat", "l3-lift-barat"] },
+    { "kind": "lift", "facility": "lift-timur", "zones": ["l1-lift-timur", "l2-lift-timur", "l3-lift-timur"] },
+    { "kind": "lift", "facility": "lift-r", "zones": ["l1-lift-r", "l2-lift-r"] },
+    { "kind": "ramp", "facility": "ramp-l1", "zones": ["ld-parkir-motor-1", "l1-parkir-motor"] },
+    { "kind": "ramp", "facility": "ramp-l2", "zones": ["l1-parkir-motor", "l2-parkir-motor"] },
+    { "kind": "stairs", "zones": ["ld-tangga-a", "l1-tangga-m1", "l2-tangga-m1", "l3-tangga-m1"] },
+    { "kind": "stairs", "zones": ["ld-tangga-b", "l1-tangga-m2", "l2-tangga-m2", "l3-tangga-m2"] },
+    { "kind": "stairs", "zones": ["ld-tangga-c", "l1-tangga-barat", "l2-tangga-barat", "l3-tangga-barat"] },
+    { "kind": "stairs", "zones": ["ld-tangga-d", "l1-tangga-timur", "l2-tangga-timur", "l3-tangga-timur"] },
+    { "kind": "stairs", "zones": ["l1-tangga-r", "l2-tangga-r", "l3-tangga-r"] }
+  ]
+}

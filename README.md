@@ -109,6 +109,18 @@ In `labels.csv`, `direction` is `left`, `right`, `up`, `down`, `up-left`, `up-ri
 - In a row with arrows at both ends, a missed arrow could make the other one be chosen. Check this case in the evaluation photos.
 - Speech uses the device's own voices. Without an Indonesian one the result is shown and passed to the screen reader, not spoken.
 
+## Map and routes
+
+`/id/map` takes a starting point and a destination and gives turn-by-turn directions across floors, without stairs by default. It uses lifts and ramps, avoids facilities marked out of service, and can read the steps aloud. `?from=<zone>&to=<zone>` opens a route directly.
+
+The walkways in [data/routes.json](data/routes.json) are **estimated from the floor plans and have not been checked in the building**. Before anyone relies on a route, check:
+
+- that each corridor line is a real walkway, and each room's door is where the route enters it;
+- which ground-floor stair leads to which stair above;
+- that the motorcycle ramps are usable by a wheelchair.
+
+Distances and walking times are not given, because the plans have no scale.
+
 ## Design tokens
 
 Blue and white, with non-blue alert colours because SOS must never be blue.

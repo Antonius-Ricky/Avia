@@ -32,9 +32,14 @@ export interface FloorPlanProps {
   onSelect?: (zoneId: string) => void;
   highlightIds?: string[];
   blockedIds?: string[];
-  route?: Array<[number, number]>;
-  youAt?: [number, number];
-  youLabel?: string;
+  /** Lines to walk on this floor. */
+  routes?: Array<Array<[number, number]>>;
+  /** Start and destination, lettered so they do not rely on colour. */
+  markers?: Array<{ at: [number, number]; letter: string; color: string }>;
+  /** The part of the plan to show; the whole plan by default. */
+  viewBox?: string;
+  /** Width relative to the container; above 1 the plan scrolls. */
+  zoom?: number;
 }
 
 const WALL = '#9CA3AF';
@@ -48,6 +53,17 @@ function fillFor(zone: PlanZone): { fill: string; stroke: string; width: number;
   if (zone.variant === 'landscape') return { fill: '#F0FDF4', stroke: WALL, width: 5, text: TEXT };
 
   switch (zone.type) {
+    // Pale fills tell kinds of room apart at a glance; the text stays dark.
+    case 'classroom':
+      return { fill: '#EFF6FF', stroke: WALL, width: 4, text: TEXT };
+    case 'lab':
+      return { fill: '#F5F3FF', stroke: WALL, width: 4, text: TEXT };
+    case 'office':
+      return { fill: '#FFF7ED', stroke: WALL, width: 4, text: TEXT };
+    case 'clinic':
+      return { fill: '#F0FDF4', stroke: WALL, width: 4, text: TEXT };
+    case 'support':
+      return { fill: '#F1F5F9', stroke: WALL, width: 4, text: TEXT };
     case 'assembly_point':
       return { fill: '#15803D', stroke: '#166534', width: 2, text: '#FFFFFF' };
     case 'guard_post':
@@ -147,9 +163,10 @@ export function FloorPlan({
   onSelect,
   highlightIds = [],
   blockedIds = [],
-  route,
-  youAt,
-  youLabel,
+  routes = [],
+  markers = [],
+  viewBox = '0 0 940 700',
+  zoom = 1,
 }: FloorPlanProps) {
   const interactive = typeof onSelect === 'function';
 
@@ -158,13 +175,14 @@ export function FloorPlan({
       role="region"
       aria-label={scrollLabel}
       tabIndex={0}
-      className="overflow-x-auto rounded-2xl border border-line bg-white"
+      className="max-h-[75dvh] overflow-auto rounded-2xl border border-line bg-white"
     >
       <svg
-        viewBox="0 0 940 700"
+        viewBox={viewBox}
         role={interactive ? 'group' : 'img'}
         aria-label={label}
-        className="block h-auto w-full min-w-[720px]"
+        className="block h-auto"
+        style={{ width: `${zoom * 100}%` }}
       >
         {/* Background and decoration from the blueprint, never interactive. */}
         <g aria-hidden="true" className="pointer-events-none">
@@ -228,7 +246,7 @@ export function FloorPlan({
             const style = fillFor(zone);
             const selected = zone.id === selectedId;
             const highlighted = highlightIds.includes(zone.id);
-            const plain = style.fill === '#FFFFFF' && zone.type !== 'stairs';
+            const plain = style.stroke === WALL && zone.variant !== 'landscape';
             const fill = selected || highlighted ? '#DBEAFE' : style.fill;
             const stroke = selected ? '#1D4ED8' : highlighted ? '#2563EB' : style.stroke;
             const width = selected || highlighted ? 6 : style.width;
@@ -327,38 +345,25 @@ export function FloorPlan({
               );
             })}
 
-          {route && route.length > 1 && (
-            <>
-              <polyline
-                points={route.map(([x, y]) => `${x},${y}`).join(' ')}
-                fill="none"
-                stroke="#2563EB"
-                strokeWidth="10"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-              <polyline
-                points={route.map(([x, y]) => `${x},${y}`).join(' ')}
-                fill="none"
-                stroke="#FFFFFF"
-                strokeWidth="2.5"
-                strokeDasharray="3 10"
-                strokeLinecap="round"
-              />
-            </>
-          )}
+          {routes.map((route, index) => {
+            const points = route.map(([x, y]) => `${x},${y}`).join(' ');
+            return (
+              <g key={`route-${index}`} data-testid="route-line" fill="none" strokeLinecap="round" strokeLinejoin="round">
+                <polyline points={points} stroke="#FFFFFF" strokeWidth="11" />
+                <polyline points={points} stroke="#1D4ED8" strokeWidth="7" />
+                <polyline points={points} stroke="#FFFFFF" strokeWidth="2" strokeDasharray="3 10" />
+              </g>
+            );
+          })}
 
-          {youAt && (
-            <g>
-              <circle cx={youAt[0]} cy={youAt[1]} r="20" fill="#2563EB" opacity="0.2" />
-              <circle cx={youAt[0]} cy={youAt[1]} r="10" fill="#2563EB" stroke="#FFFFFF" strokeWidth="3" />
-              {youLabel && (
-                <text x={youAt[0] + 26} y={youAt[1] + 5} fontSize="15" fontWeight={800} fill="#1D4ED8">
-                  {youLabel}
-                </text>
-              )}
+          {markers.map((marker) => (
+            <g key={marker.letter} transform={`translate(${marker.at[0]} ${marker.at[1]})`}>
+              <circle r="13" fill={marker.color} stroke="#FFFFFF" strokeWidth="3" />
+              <text y="5" textAnchor="middle" fontSize="14" fontWeight={800} fill="#FFFFFF">
+                {marker.letter}
+              </text>
             </g>
-          )}
+          ))}
         </g>
       </svg>
     </div>

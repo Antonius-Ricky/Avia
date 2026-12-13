@@ -1,5 +1,6 @@
 ﻿import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { AutoRefresh } from '@/components/auto-refresh';
+import { Link } from '@/i18n/routing';
 import { Icon, type IconName } from '@/components/icons';
 import { StatusBadge, type StatusTone } from '@/components/ui/status-badge';
 import { advanceRequest } from '@/lib/request-actions';
@@ -49,6 +50,14 @@ export default async function GuardPage({ params }: { params: Promise<{ locale: 
   const all = await listRequests();
   const open = all.filter(isOpen);
   const done = all.filter((request) => !isOpen(request)).slice(0, 6);
+  // How long ago, so a new request stands out from one left over.
+  const ago = new Intl.RelativeTimeFormat(locale, { numeric: 'auto' });
+  const age = (iso: string) => {
+    const minutes = Math.round((Date.parse(iso) - Date.now()) / 60000);
+    if (minutes > -60) return ago.format(minutes, 'minute');
+    if (minutes > -60 * 24) return ago.format(Math.round(minutes / 60), 'hour');
+    return ago.format(Math.round(minutes / 60 / 24), 'day');
+  };
 
   const actionLabel: Partial<Record<RequestStatus, string>> = {
     sent: t('accept'),
@@ -90,6 +99,9 @@ export default async function GuardPage({ params }: { params: Promise<{ locale: 
             <StatusBadge tone={tone[request.status]} label={tStatus(request.status)} />
             <span className={cn('font-mono text-[11px]', muted ? 'text-muted' : 'text-blue-200')}>
               {request.id}
+            </span>
+            <span className={cn('ml-auto text-xs font-bold', muted ? 'text-muted' : 'text-white')}>
+              {age(request.createdAt)}
             </span>
           </div>
 
@@ -193,6 +205,16 @@ export default async function GuardPage({ params }: { params: Promise<{ locale: 
               {t('assignedTo')}: <span className="font-bold">{guard.name}</span>
               {notMine && <> &middot; {t('otherGuard')}</>}
             </p>
+          )}
+
+          {zone && !muted && (
+            <Link
+              href={`/map?to=${zone.id}`}
+              className="target mt-3 flex items-center justify-center gap-2 rounded-2xl border border-white/40 px-4 text-sm font-bold text-white hover:bg-white/10"
+            >
+              <Icon name="walk" />
+              {t('showRoute')}
+            </Link>
           )}
 
           {to && (

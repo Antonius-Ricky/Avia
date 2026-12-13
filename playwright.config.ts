@@ -1,6 +1,6 @@
 import { defineConfig, devices } from '@playwright/test';
 
-const PORT = 3100;
+const PORT = Number(process.env.E2E_PORT ?? 3100);
 const baseURL = `http://127.0.0.1:${PORT}`;
 
 /**
@@ -32,7 +32,10 @@ export default defineConfig({
   webServer: {
     command: `npx next start --port ${PORT}`,
     url: baseURL,
-    reuseExistingServer: !process.env.CI,
+    // Never reuse: another app on the port would be tested instead, and a
+    // running Avia would get test requests in its queue.
+    reuseExistingServer: false,
+    env: { AVIA_REQUESTS_FILE: 'test-results/requests.json' },
     timeout: 120_000,
   },
 });

@@ -144,9 +144,10 @@ export function HelpRequestForm({
           <select
             id="zoneId"
             name="zoneId"
-            defaultValue={defaultZoneId ?? zones[0]?.id ?? ''}
+            defaultValue={defaultZoneId ?? ''}
             className="target mt-1 w-full rounded-xl border border-border bg-white px-3 py-2 text-sm"
           >
+            {!defaultZoneId && <option value="">{labels.unknownLocation}</option>}
             {zones.map((zone) => (
               <option key={zone.id} value={zone.id}>
                 {zone.label}

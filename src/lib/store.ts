@@ -18,7 +18,8 @@ import path from 'node:path';
  */
 export type StorageMode = 'json-file' | 'in-memory';
 
-const FILE = path.join(process.cwd(), 'data', 'requests.json');
+// The browser tests point this elsewhere, so they never fill the demo's queue.
+const FILE = path.resolve(process.cwd(), process.env.AVIA_REQUESTS_FILE ?? 'data/requests.json');
 
 let mode: StorageMode = 'json-file';
 let memory: unknown[] | null = null;
@@ -74,6 +75,26 @@ export function mutateCollection<T, R>(
   return run;
 }
 
+/**
+ * Writes beside the file and renames over it, so that a page reading at the
+ * same moment sees the old queue or the new one, never half of one.
+ */
+async function writeWhole(content: string): Promise<void> {
+  await fs.mkdir(path.dirname(FILE), { recursive: true });
+  const draft = `${FILE}.${process.pid}.tmp`;
+  await fs.writeFile(draft, content, 'utf8');
+
+  // Windows refuses to replace a file that is being read; the read is brief.
+  for (let attempt = 1; ; attempt++) {
+    try {
+      return await fs.rename(draft, FILE);
+    } catch (error) {
+      if (attempt === 10) throw error;
+      await new Promise((resolve) => setTimeout(resolve, 20 * attempt));
+    }
+  }
+}
+
 export async function saveCollection<T>(items: T[]): Promise<void> {
   if (mode === 'in-memory') {
     memory = items as unknown[];
@@ -81,7 +102,7 @@ export async function saveCollection<T>(items: T[]): Promise<void> {
   }
 
   try {
-    await fs.writeFile(FILE, `${JSON.stringify({ requests: items }, null, 2)}\n`, 'utf8');
+    await writeWhole(`${JSON.stringify({ requests: items }, null, 2)}\n`);
   } catch (error) {
     // Read-only filesystem (Vercel) or permissions: fall back permanently
     // rather than failing the request the person just made.

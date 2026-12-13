@@ -17,8 +17,7 @@ import { zoneFullName } from '@/lib/zones';
  * that is out of service.
  */
 const quickTiles: Array<{ href: string; key: string; icon: IconName }> = [
-  { href: '/navigation', key: 'navigation', icon: 'map' },
-  { href: '/map', key: 'map', icon: 'pin' },
+  { href: '/map', key: 'navigation', icon: 'map' },
   { href: '/facilities', key: 'facilities', icon: 'lift' },
   { href: '/report', key: 'report', icon: 'wrench' },
 ];
@@ -47,6 +46,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
   const myRequests = user ? await requestsForRequester(user.id) : await listRequests();
   const active = myRequests.find(isOpen) ?? null;
+  const answersRequests = user?.role === 'guard' || user?.role === 'control_room';
+  const waiting = answersRequests ? (await listRequests()).filter(isOpen).length : 0;
   const broken = facilities.filter((facility) => facility.status === 'outOfService');
 
   return (
@@ -101,6 +102,17 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           </Link>
         </div>
       </section>
+
+      {waiting > 0 && (
+        <Link
+          href="/guard"
+          className="flex items-center gap-3 rounded-2xl bg-blue-900 p-4 font-bold text-white hover:bg-blue-950"
+        >
+          <Icon name="bell" className="size-6" />
+          {t('incoming', { count: waiting })}
+          <Icon name="chev" className="ml-auto size-4" />
+        </Link>
+      )}
 
       {/* The two primary actions. */}
       <div className="grid gap-3 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
@@ -174,7 +186,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         <h2 id="quick-heading" className="text-base font-bold text-blue-950">
           {t('quickHeading')}
         </h2>
-        <ul className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4">
+        <ul className="mt-2 grid grid-cols-3 gap-2">
           {quickTiles.map((tile) => (
             <li key={tile.key}>
               <Link

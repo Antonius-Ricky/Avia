@@ -20,7 +20,7 @@
     "help": "Request Help",
     "sos": "SOS",
     "requests": "My Requests",
-    "map": "Building Map",
+    "map": "Map & Routes",
     "adminZones": "Zones & Wi-Fi",
     "navigation": "Accessible Route",
     "facilities": "Facility Status",
@@ -90,8 +90,8 @@
       "body": "Four floor plans and QR points."
     },
     "navigation": {
-      "title": "Accessible Route",
-      "body": "Step-free routing."
+      "title": "Find a route",
+      "body": "From where you are to your room"
     },
     "facilities": {
       "title": "Facility Status",
@@ -189,30 +189,6 @@
     "notified": "Will be notified",
     "fanoutNote": "Unlike an ordinary request, an SOS is not given to a single guard: it appears at the top of every guard's queue.",
     "fanoutCount": "{count} recipients notified at once"
-  },
-  "navigation": {
-    "title": "Accessible route",
-    "intro": "Step-free route from the West Lift to Room L1C on Floor 1.",
-    "routeHeading": "Route steps",
-    "stepFree": "Step-free",
-    "duration": "About 3 minutes",
-    "warning": "East Lift is out of service",
-    "steps": [
-      "From the West Lift, step out into the L corridor.",
-      "Turn right towards rooms L1A to L1F.",
-      "Pass L1A and L1B on your right.",
-      "Room L1C is 8 metres ahead on your right."
-    ],
-    "planLabel": "Floor 1 plan with the step-free route to L1C",
-    "you": "You",
-    "instruction": "In 12 m, turn right",
-    "instructionHint": "The West Lift is on your left. The L corridor leads to L1C.",
-    "guidanceHeading": "Guidance",
-    "voiceOn": "Voice on",
-    "hapticOn": "Haptic on",
-    "repeat": "Repeat instruction",
-    "summaryTime": "3 min - 120 m",
-    "summaryDetail": "No stairs - 1 lift"
   },
   "facilities": {
     "title": "Facility status",
@@ -345,7 +321,8 @@
     "onTheWay": "On the way",
     "arrived": "Arrived",
     "complete": "Complete",
-    "appLabel": "Guard app"
+    "appLabel": "Guard app",
+    "showRoute": "Show the route there"
   },
   "admin": {
     "title": "Building Manager Dashboard",
@@ -390,8 +367,8 @@
     "viewZones": "View zone registry"
   },
   "map": {
-    "title": "Building Map",
-    "intro": "The official BINUS Syahdan floor plans. Choose a floor, then pick a room on the plan or in the list.",
+    "title": "Map & Routes",
+    "intro": "Choose where you start and where you want to go, or tap a room on the plan.",
     "chooseFloor": "Choose a floor",
     "planLabel": "{floor} plan",
     "zoneListHeading": "Rooms",
@@ -559,7 +536,8 @@
         "title": "Emergency SOS",
         "body": "Hold the SOS button for 1.5 seconds to alert every guard and the security post at once."
       }
-    ]
+    ],
+    "incoming": "{count, plural, one {# help request waiting} other {# help requests waiting}}"
   },
   "signs": {
     "title": "Read a sign",
@@ -592,5 +570,59 @@
       "down-left": "arrow down and left",
       "down-right": "arrow down and right"
     }
+  },
+  "route": {
+    "formHeading": "Find a route",
+    "from": "From",
+    "fromPlaceholder": "Choose where you are",
+    "to": "To",
+    "toPlaceholder": "Choose a destination",
+    "swap": "Swap",
+    "stepFree": "No stairs (lifts and ramps)",
+    "find": "Show route",
+    "detected": "Matches your detected location",
+    "needFrom": "Choose where you start first.",
+    "needTo": "Choose a destination first.",
+    "samePlace": "Start and destination are the same.",
+    "startHere": "Start here",
+    "goHere": "Go here",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "wholePlan": "Whole floor",
+    "stepsHeading": "Directions",
+    "readAloud": "Read aloud",
+    "showOnMap": "Show on plan",
+    "noStairs": "No stairs",
+    "hasStairs": "Uses stairs",
+    "stepCount": "{count, plural, one {# step} other {# steps}}",
+    "estimate": "The route is estimated from the floor plans and has not been checked on site. Watch your surroundings.",
+    "noRoute": "No route was found.",
+    "noRouteStepFree": "There is no route without stairs.",
+    "allowStairs": "Show a route with stairs",
+    "warnLift": "{name} is out of service; the route avoids it.",
+    "warnRamp": "Motorcycles also use the ramp. Take care.",
+    "warnDegraded": "A ramp on this route is in poor condition.",
+    "warnDestination": "Your destination is out of service.",
+    "step": {
+      "leave": "Leave {name}.",
+      "left": "Turn left",
+      "right": "Turn right",
+      "straight": "Go straight on",
+      "past": "passing {rooms}"
+    },
+    "reach": {
+      "left": "{name} is on your left.",
+      "right": "{name} is on your right.",
+      "straight": "{name} is ahead of you."
+    },
+    "change": {
+      "liftUp": "Take the lift up to {floor}.",
+      "liftDown": "Take the lift down to {floor}.",
+      "rampUp": "Go up the ramp to {floor}.",
+      "rampDown": "Go down the ramp to {floor}.",
+      "stairsUp": "Go up the stairs to {floor}.",
+      "stairsDown": "Go down the stairs to {floor}."
+    },
+    "found": "Route found, {count} steps."
   }
 }

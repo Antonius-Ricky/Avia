@@ -20,7 +20,7 @@
     "help": "Minta Bantuan",
     "sos": "SOS",
     "requests": "Permintaan Saya",
-    "map": "Peta Gedung",
+    "map": "Peta & Rute",
     "adminZones": "Zona & Wi-Fi",
     "navigation": "Navigasi Aksesibel",
     "facilities": "Status Fasilitas",
@@ -90,8 +90,8 @@
       "body": "Denah 4 lantai dan titik QR."
     },
     "navigation": {
-      "title": "Navigasi Aksesibel",
-      "body": "Rute bebas tangga."
+      "title": "Cari rute",
+      "body": "Dari posisi Anda ke ruang tujuan"
     },
     "facilities": {
       "title": "Status Fasilitas",
@@ -189,30 +189,6 @@
     "notified": "Akan diberi tahu",
     "fanoutNote": "Berbeda dengan permintaan biasa, SOS tidak diberikan ke satu petugas saja, tetapi muncul di antrean semua petugas dengan prioritas tertinggi.",
     "fanoutCount": "{count} penerima diberi tahu sekaligus"
-  },
-  "navigation": {
-    "title": "Navigasi aksesibel",
-    "intro": "Rute bebas tangga dari Lift Barat ke Ruang L1C di Lantai 1.",
-    "routeHeading": "Langkah rute",
-    "stepFree": "Bebas tangga",
-    "duration": "Sekitar 3 menit",
-    "warning": "Lift Timur tidak berfungsi",
-    "steps": [
-      "Dari Lift Barat, keluar ke koridor L.",
-      "Belok kanan menuju deretan ruang L1A hingga L1F.",
-      "Lewati L1A dan L1B di sebelah kanan Anda.",
-      "Ruang L1C berada 8 meter di depan, sebelah kanan."
-    ],
-    "planLabel": "Denah Lantai 1 dengan rute bebas tangga ke L1C",
-    "you": "Anda",
-    "instruction": "Maju 12 m, lalu belok kanan",
-    "instructionHint": "Lift Barat ada di sebelah kiri Anda. Koridor L menuju L1C.",
-    "guidanceHeading": "Panduan",
-    "voiceOn": "Suara aktif",
-    "hapticOn": "Getar aktif",
-    "repeat": "Ulangi instruksi",
-    "summaryTime": "3 menit - 120 m",
-    "summaryDetail": "Tanpa tangga - 1 lift"
   },
   "facilities": {
     "title": "Status fasilitas",
@@ -345,7 +321,8 @@
     "onTheWay": "Menuju lokasi",
     "arrived": "Sudah tiba",
     "complete": "Selesaikan",
-    "appLabel": "Aplikasi petugas"
+    "appLabel": "Aplikasi petugas",
+    "showRoute": "Lihat rute ke lokasi"
   },
   "admin": {
     "title": "Dasbor Pengelola Gedung",
@@ -390,8 +367,8 @@
     "viewZones": "Lihat registri zona"
   },
   "map": {
-    "title": "Peta Gedung",
-    "intro": "Denah resmi Gedung BINUS Syahdan. Pilih lantai, lalu pilih ruangan di denah atau di daftar.",
+    "title": "Peta & Rute",
+    "intro": "Pilih posisi awal dan ruang tujuan untuk melihat rute, atau ketuk ruangan pada denah.",
     "chooseFloor": "Pilih lantai",
     "planLabel": "Denah {floor}",
     "zoneListHeading": "Daftar ruangan",
@@ -559,7 +536,8 @@
         "title": "Tombol SOS darurat",
         "body": "Tahan tombol SOS 1,5 detik untuk memanggil seluruh petugas dan pos keamanan sekaligus."
       }
-    ]
+    ],
+    "incoming": "{count, plural, other {# permintaan bantuan menunggu}}"
   },
   "signs": {
     "title": "Baca arah",
@@ -592,5 +570,59 @@
       "down-left": "panah serong kiri bawah",
       "down-right": "panah serong kanan bawah"
     }
+  },
+  "route": {
+    "formHeading": "Cari rute",
+    "from": "Dari",
+    "fromPlaceholder": "Pilih posisi awal",
+    "to": "Ke",
+    "toPlaceholder": "Pilih ruang tujuan",
+    "swap": "Tukar",
+    "stepFree": "Tanpa tangga (lift dan ramp)",
+    "find": "Tampilkan rute",
+    "detected": "Sesuai lokasi Anda yang terdeteksi",
+    "needFrom": "Pilih posisi awal dulu.",
+    "needTo": "Pilih ruang tujuan dulu.",
+    "samePlace": "Posisi awal dan tujuan sama.",
+    "startHere": "Mulai dari sini",
+    "goHere": "Ke sini",
+    "zoomIn": "Perbesar",
+    "zoomOut": "Perkecil",
+    "wholePlan": "Seluruh denah",
+    "stepsHeading": "Petunjuk jalan",
+    "readAloud": "Bacakan",
+    "showOnMap": "Lihat di denah",
+    "noStairs": "Tanpa tangga",
+    "hasStairs": "Lewat tangga",
+    "stepCount": "{count, plural, other {# langkah}}",
+    "estimate": "Rute diperkirakan dari denah dan belum dicek di lokasi. Perhatikan sekitar Anda.",
+    "noRoute": "Rute tidak ditemukan.",
+    "noRouteStepFree": "Tidak ada rute tanpa tangga.",
+    "allowStairs": "Tampilkan rute lewat tangga",
+    "warnLift": "{name} rusak, rute tidak melewatinya.",
+    "warnRamp": "Ramp juga dipakai motor. Berhati-hatilah.",
+    "warnDegraded": "Ada ramp yang kondisinya terganggu di rute ini.",
+    "warnDestination": "Tujuan Anda sedang tidak berfungsi.",
+    "step": {
+      "leave": "Keluar dari {name}.",
+      "left": "Belok kiri",
+      "right": "Belok kanan",
+      "straight": "Jalan lurus",
+      "past": "melewati {rooms}"
+    },
+    "reach": {
+      "left": "{name} ada di sebelah kiri Anda.",
+      "right": "{name} ada di sebelah kanan Anda.",
+      "straight": "{name} ada di depan Anda."
+    },
+    "change": {
+      "liftUp": "Naik lift ke {floor}.",
+      "liftDown": "Turun dengan lift ke {floor}.",
+      "rampUp": "Naik lewat ramp ke {floor}.",
+      "rampDown": "Turun lewat ramp ke {floor}.",
+      "stairsUp": "Naik tangga ke {floor}.",
+      "stairsDown": "Turun tangga ke {floor}."
+    },
+    "found": "Rute ditemukan, {count} langkah."
   }
 }

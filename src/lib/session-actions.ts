@@ -9,7 +9,8 @@ export async function signIn(formData: FormData) {
   const userId = String(formData.get('userId') ?? '');
   const locale = String(formData.get('locale') ?? 'id');
 
-  if (!findUser(userId)) {
+  const user = findUser(userId);
+  if (!user) {
     redirect(`/${locale}/login`);
   }
 
@@ -21,7 +22,9 @@ export async function signIn(formData: FormData) {
     maxAge: 60 * 60 * 24 * 7,
   });
 
-  redirect(`/${locale}`);
+  // Staff are signing in to answer requests, so they land on the queue.
+  const answersRequests = user.role === 'guard' || user.role === 'control_room';
+  redirect(answersRequests ? `/${locale}/guard` : `/${locale}`);
 }
 
 export async function signOut(formData: FormData) {
