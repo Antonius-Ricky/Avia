@@ -576,6 +576,7 @@
     "voice": "Suara",
     "safety": "Aplikasi hanya membacakan isi papan. Aplikasi tidak memeriksa apakah jalan aman.",
     "serviceError": "Layanan pembaca tidak dapat dihubungi. Coba lagi.",
+    "noVoice": "Perangkat atau browser ini tidak punya suara Bahasa Indonesia, jadi hasil tidak diucapkan. Coba Chrome atau Edge, atau pasang suara Indonesia.",
     "result": {
       "found": "{room}, {direction}.",
       "unsure": "Tidak yakin. Foto lagi lebih dekat, lurus menghadap papan.",

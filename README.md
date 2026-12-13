@@ -102,6 +102,7 @@ In `labels.csv`, `direction` is `left`, `right`, `up`, `down`, `up-left`, `up-ri
 - One arrow above a column of rooms is answered with "not sure", because pairing is by row.
 - Ranges such as "K1A - K1F" are not expanded: K1B is reported as not found.
 - Plain triangles and double chevrons are not read as arrows.
+- Speech uses the device's own voices. Without an Indonesian one the result is shown and passed to the screen reader, not spoken.
 - In a row with arrows at both ends, a missed arrow could make the other one be chosen. Check this case in the evaluation photos.
 
 ## Design tokens

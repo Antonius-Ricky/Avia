@@ -576,6 +576,7 @@
     "voice": "Voice",
     "safety": "This only reads what the sign shows. It does not check whether the path is safe.",
     "serviceError": "The sign reading service cannot be reached. Try again.",
+    "noVoice": "This device or browser has no English voice, so the result is not spoken. Try Chrome or Edge, or install an English voice.",
     "result": {
       "found": "{room}, {direction}.",
       "unsure": "Not sure. Take another photo, closer and facing the sign.",

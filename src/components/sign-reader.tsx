@@ -6,6 +6,7 @@ import { Icon } from './icons';
 import { LiveRegion, useAnnouncer } from './ui/live-region';
 import type { RoomGroup } from '@/lib/rooms';
 import { parseReading, spellOut } from '@/lib/sign-reading';
+import { pickVoice, speechLang } from '@/lib/speech';
 
 const MAX_SIDE = 1600;
 
@@ -43,11 +44,15 @@ export function SignReader({ groups, locale }: { groups: RoomGroup[]; locale: st
   const [destination, setDestination] = React.useState('');
   const [camera, setCamera] = React.useState<'starting' | 'on' | 'off'>('starting');
   const [busy, setBusy] = React.useState(false);
-  const [voice, setVoice] = React.useState(true);
+  const [voiceOn, setVoiceOn] = React.useState(true);
+  const [voiceMissing, setVoiceMissing] = React.useState(false);
   const [message, setMessage] = React.useState<Message | null>(null);
   const { message: announcement, announce } = useAnnouncer();
 
   React.useEffect(() => {
+    // Browsers load the voice list only once it is first asked for.
+    window.speechSynthesis?.getVoices();
+
     const video = videoRef.current;
     let stream: MediaStream | null = null;
     let cancelled = false;
@@ -84,11 +89,19 @@ export function SignReader({ groups, locale }: { groups: RoomGroup[]; locale: st
   /** Speaks the message, or hands it to the screen reader when voice is off. */
   function say(next: Message, keepOnScreen = true) {
     if (keepOnScreen) setMessage(next);
-    if (voice && 'speechSynthesis' in window) {
+    const synth = voiceOn ? window.speechSynthesis : undefined;
+    const voices = synth?.getVoices() ?? [];
+    const voice = pickVoice(voices, locale);
+    // An empty list says nothing about the device, so the engine is left to choose.
+    const missing = voices.length > 0 && !voice;
+    setVoiceMissing(missing);
+
+    if (synth && !missing) {
       const utterance = new SpeechSynthesisUtterance(next.spoken);
-      utterance.lang = locale === 'en' ? 'en-US' : 'id-ID';
-      window.speechSynthesis.cancel();
-      window.speechSynthesis.speak(utterance);
+      utterance.lang = speechLang(locale);
+      if (voice) utterance.voice = voice;
+      synth.cancel();
+      synth.speak(utterance);
     } else {
       announce(next.text);
     }
@@ -263,9 +276,10 @@ export function SignReader({ groups, locale }: { groups: RoomGroup[]; locale: st
         <label className="target inline-flex items-center gap-2 text-sm font-semibold">
           <input
             type="checkbox"
-            checked={voice}
+            checked={voiceOn}
             onChange={(event) => {
-              setVoice(event.target.checked);
+              setVoiceOn(event.target.checked);
+              setVoiceMissing(false);
               window.speechSynthesis?.cancel();
             }}
             className="size-5"
@@ -273,6 +287,12 @@ export function SignReader({ groups, locale }: { groups: RoomGroup[]; locale: st
           {t('voice')}
         </label>
       </div>
+
+      {voiceMissing && (
+        <p className="rounded-xl border-2 border-warning bg-warning-50 p-3 text-sm font-semibold">
+          {t('noVoice')}
+        </p>
+      )}
 
       <p className="text-sm text-muted">{t('safety')}</p>
       <LiveRegion message={announcement} />

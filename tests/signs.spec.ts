@@ -51,6 +51,47 @@ test('says so when the reading server is down', async ({ page }) => {
   await expect(page.getByTestId('sign-result')).toContainText('tidak dapat dihubungi');
 });
 
+/** Replaces the device's voices, and records which one each utterance uses. */
+async function useVoices(page: Page, langs: string[]) {
+  await page.addInitScript((available) => {
+    const spoken: string[] = [];
+    Object.assign(window, {
+      spoken,
+      SpeechSynthesisUtterance: class {
+        voice: { lang: string } | null = null;
+        constructor(public text: string) {}
+      },
+    });
+    window.speechSynthesis.getVoices = () =>
+      available.map((lang) => ({ lang, localService: true }) as SpeechSynthesisVoice);
+    window.speechSynthesis.speak = (utterance) => {
+      spoken.push(`${utterance.voice?.lang}: ${utterance.text}`);
+    };
+  }, langs);
+}
+
+const spoken = (page: Page) => page.evaluate(() => (window as unknown as { spoken: string[] }).spoken);
+
+test('speaks Indonesian with an Indonesian voice', async ({ page }) => {
+  await useVoices(page, ['en-US', 'id-ID']);
+  await answerWith(page, 200, { status: 'found', direction: 'right' });
+  await openWithRoom(page);
+  await shutter(page).click();
+
+  await expect.poll(() => spoken(page)).toContain('id-ID: K 1 B, ke kanan.');
+});
+
+test('does not read Indonesian with an English voice', async ({ page }) => {
+  await useVoices(page, ['en-US']);
+  await answerWith(page, 200, { status: 'found', direction: 'right' });
+  await openWithRoom(page);
+  await shutter(page).click();
+
+  await expect(page.getByTestId('sign-result')).toHaveText('K1B, ke kanan.');
+  await expect(page.getByText('tidak punya suara Bahasa Indonesia')).toBeVisible();
+  expect(await spoken(page)).toEqual([]);
+});
+
 test('asks for a destination before sending anything', async ({ page }) => {
   let sent = false;
   await page.route('**/api/read-sign', (route) => {
