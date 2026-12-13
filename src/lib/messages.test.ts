@@ -49,6 +49,7 @@ describe('message coverage', () => {
           'home',
           'help',
           'sos',
+          'signs',
           'requests',
           'map',
           'navigation',

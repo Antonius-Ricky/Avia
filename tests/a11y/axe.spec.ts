@@ -11,6 +11,7 @@ const routes = [
   '',
   '/help',
   '/sos',
+  '/signs',
   '/map',
   '/admin/zones',
   '/p/qr-l3-lift-barat',

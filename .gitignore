@@ -37,3 +37,10 @@ npm-debug.log*
 # Mutable demo data. The app recreates it on first write, and the e2e suite
 # submits real requests into it, so tracking it would produce noisy diffs.
 /data/requests.json
+
+# sign reader server
+/server/.venv/
+__pycache__/
+.pytest_cache/
+# sign photos used for evaluation may contain people; keep them out of git
+/server/eval-photos/

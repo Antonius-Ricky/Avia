@@ -130,6 +130,20 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         </Link>
       </div>
 
+      {/* Sign reader. */}
+      <Link
+        href="/signs"
+        className="flex items-center gap-3 rounded-2xl border border-blue-200 bg-blue-50 p-4 hover:bg-white"
+      >
+        <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-blue-700 text-white">
+          <Icon name="cam" className="size-6" />
+        </span>
+        <span className="min-w-0">
+          <span className="block text-base font-bold text-blue-950">{tf('signs.title')}</span>
+          <span className="block text-sm text-muted">{tf('signs.body')}</span>
+        </span>
+      </Link>
+
       {/* Active request, if any. */}
       {active && (
         <Link

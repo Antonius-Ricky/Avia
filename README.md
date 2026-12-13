@@ -52,6 +52,58 @@ Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
 | `npm run icons` | Regenerate the PWA icon set |
 | `npm run lighthouse` | Lighthouse CI accessibility and PWA budget |
 
+## Sign reader (BacaRuang)
+
+`/id/signs` lets a visually impaired user choose a room, photograph a direction sign and hear which way it points. It uses no LLM. The full brief is in [docs/BacaRuang-brief.md](docs/BacaRuang-brief.md).
+
+The photo goes from the browser to `/api/read-sign`, which passes it to a Python server in `server/`. PaddleOCR reads the room codes, OpenCV shape matching reads the arrows, and each code takes the nearest arrow in its row. Anything doubtful is answered with "not sure". Photos are not saved.
+
+### Run it
+
+Start the reading server (tested with Python 3.12; the OCR models download on first start):
+
+```bash
+cd server
+python -m venv .venv
+.venv\Scripts\activate          # macOS/Linux: source .venv/bin/activate
+pip install -r requirements.txt
+uvicorn app.main:app --port 8000
+```
+
+Then run `npm run dev` as usual and open `http://localhost:3000/id/signs`.
+
+The live camera preview needs `localhost` or HTTPS. To try it from a phone on the same network, use `npm run dev -- --experimental-https`. Without HTTPS the page falls back to the phone's own camera app.
+
+### Settings
+
+| Variable | Where | Purpose |
+|---|---|---|
+| `SIGN_API_URL` | web app | Address of the reading server (default `http://127.0.0.1:8000`) |
+| `SIGN_API_KEY` | both | Shared key; set it when the server is reachable from the internet |
+| `ROOMS_FILE` | server | Room list, if `data/zones.json` is not beside the server |
+| `BACARUANG_YOLO_WEIGHTS` | server | Optional fallback arrow model (none is trained yet, see `server/app/yolo.py`) |
+
+The deployed web app needs the server hosted separately and `SIGN_API_URL` set; until then the page reports that the reading service cannot be reached.
+
+### Test and evaluate
+
+```bash
+cd server
+pip install -r requirements-dev.txt
+pytest
+python evaluate.py eval-photos    # photos plus labels.csv: file,destination,direction
+```
+
+In `labels.csv`, `direction` is `left`, `right`, `up`, `down`, `up-left`, `up-right`, `down-left` or `down-right`, and is empty when the room is not on the sign.
+
+### Known limits
+
+- Tested only on computer-drawn signs. Accuracy on real photos is unmeasured, and the thresholds in `server/app/arrows.py` will likely need tuning.
+- One arrow above a column of rooms is answered with "not sure", because pairing is by row.
+- Ranges such as "K1A - K1F" are not expanded: K1B is reported as not found.
+- Plain triangles and double chevrons are not read as arrows.
+- In a row with arrows at both ends, a missed arrow could make the other one be chosen. Check this case in the evaluation photos.
+
 ## Design tokens
 
 Blue and white, with non-blue alert colours because SOS must never be blue.
@@ -142,6 +194,7 @@ Disability/
 | `/id/admin` | Building manager | Dashboard shell with a placeholder table |
 | `/id/design-system` | Developers | Living token and component documentation |
 | `/id/offline` | — | Service worker fallback |
+| `/id/signs` | Person with a visual impairment | Sign reader (see below) |
 
 ## Deferred to later tasks
 

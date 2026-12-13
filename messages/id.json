@@ -27,7 +27,8 @@
     "report": "Lapor Kendala",
     "profile": "Profil",
     "guard": "Antrean Petugas",
-    "admin": "Dasbor Admin"
+    "admin": "Dasbor Admin",
+    "signs": "Baca Arah"
   },
   "roles": {
     "user": "Pengguna dengan disabilitas",
@@ -115,6 +116,10 @@
     "profile": {
       "title": "Profil Aksesibilitas",
       "body": "Atur kebutuhan Anda."
+    },
+    "signs": {
+      "title": "Baca arah",
+      "body": "Foto papan petunjuk, dengar arahnya"
     }
   },
   "needs": {
@@ -514,7 +519,8 @@
     "profile": "Profil",
     "guard": "Antrean",
     "admin": "Dasbor",
-    "adminZones": "Zona"
+    "adminZones": "Zona",
+    "signs": "Baca"
   },
   "navGroups": {
     "assist": "Bantuan",
@@ -554,5 +560,37 @@
         "body": "Tahan tombol SOS 1,5 detik untuk memanggil seluruh petugas dan pos keamanan sekaligus."
       }
     ]
+  },
+  "signs": {
+    "title": "Baca arah",
+    "intro": "Pilih ruang tujuan, lalu foto papan petunjuk arah.",
+    "destination": "Ruang tujuan",
+    "destinationPlaceholder": "Pilih ruang",
+    "chooseFirst": "Pilih ruang tujuan dulu.",
+    "takePhoto": "Ambil foto",
+    "choosePhoto": "Pilih foto",
+    "reading": "Membaca papan...",
+    "cameraStarting": "Menyalakan kamera...",
+    "cameraOff": "Kamera langsung tidak tersedia. Tombol Ambil foto akan membuka kamera ponsel.",
+    "repeat": "Ulangi",
+    "voice": "Suara",
+    "safety": "Aplikasi hanya membacakan isi papan. Aplikasi tidak memeriksa apakah jalan aman.",
+    "serviceError": "Layanan pembaca tidak dapat dihubungi. Coba lagi.",
+    "result": {
+      "found": "{room}, {direction}.",
+      "unsure": "Tidak yakin. Foto lagi lebih dekat, lurus menghadap papan.",
+      "not_found": "{room} tidak saya temukan di papan ini. Tidak ada arah.",
+      "unreadable": "Tidak yakin. Kode ruang tidak terbaca. Silakan foto lagi."
+    },
+    "directions": {
+      "left": "ke kiri",
+      "right": "ke kanan",
+      "up": "panah ke atas",
+      "down": "panah ke bawah",
+      "up-left": "panah serong kiri atas",
+      "up-right": "panah serong kanan atas",
+      "down-left": "panah serong kiri bawah",
+      "down-right": "panah serong kanan bawah"
+    }
   }
 }

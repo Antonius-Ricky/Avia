@@ -27,7 +27,8 @@
     "report": "Report an Issue",
     "profile": "Profile",
     "guard": "Guard Queue",
-    "admin": "Admin Dashboard"
+    "admin": "Admin Dashboard",
+    "signs": "Read Sign"
   },
   "roles": {
     "user": "Person with a disability",
@@ -115,6 +116,10 @@
     "profile": {
       "title": "Accessibility Profile",
       "body": "Set your needs once."
+    },
+    "signs": {
+      "title": "Read a sign",
+      "body": "Photograph a sign, hear the direction"
     }
   },
   "needs": {
@@ -514,7 +519,8 @@
     "profile": "Profile",
     "guard": "Queue",
     "admin": "Dashboard",
-    "adminZones": "Zones"
+    "adminZones": "Zones",
+    "signs": "Read"
   },
   "navGroups": {
     "assist": "Assistance",
@@ -554,5 +560,37 @@
         "body": "Hold the SOS button for 1.5 seconds to alert every guard and the security post at once."
       }
     ]
+  },
+  "signs": {
+    "title": "Read a sign",
+    "intro": "Choose your room, then photograph the direction sign.",
+    "destination": "Destination room",
+    "destinationPlaceholder": "Choose a room",
+    "chooseFirst": "Choose a destination room first.",
+    "takePhoto": "Take photo",
+    "choosePhoto": "Choose photo",
+    "reading": "Reading the sign...",
+    "cameraStarting": "Starting the camera...",
+    "cameraOff": "Live camera is unavailable. Take photo opens your phone's camera.",
+    "repeat": "Repeat",
+    "voice": "Voice",
+    "safety": "This only reads what the sign shows. It does not check whether the path is safe.",
+    "serviceError": "The sign reading service cannot be reached. Try again.",
+    "result": {
+      "found": "{room}, {direction}.",
+      "unsure": "Not sure. Take another photo, closer and facing the sign.",
+      "not_found": "I did not find {room} on this sign. No direction.",
+      "unreadable": "Not sure. No room code could be read. Please take another photo."
+    },
+    "directions": {
+      "left": "to the left",
+      "right": "to the right",
+      "up": "up arrow",
+      "down": "down arrow",
+      "up-left": "arrow up and left",
+      "up-right": "arrow up and right",
+      "down-left": "arrow down and left",
+      "down-right": "arrow down and right"
+    }
   }
 }

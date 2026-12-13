@@ -240,6 +240,8 @@ export function AppShell({
         <ul className="mx-auto flex max-w-lg justify-around px-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-1.5">
           {bottomKeys.map((key) => {
             const current = isCurrent(key);
+            // The camera is a raised round button in the middle of the bar.
+            const camera = key === 'signs';
             return (
               <li key={key}>
                 <Link
@@ -252,11 +254,13 @@ export function AppShell({
                 >
                   <span
                     className={cn(
-                      'grid place-items-center rounded-full px-4 py-1',
-                      current && 'bg-blue-100',
+                      'grid place-items-center rounded-full',
+                      camera
+                        ? '-mt-7 size-16 border-4 border-white bg-blue-700 text-white shadow-lg'
+                        : cn('px-4 py-1', current && 'bg-blue-100'),
                     )}
                   >
-                    <Icon name={navIcon[key]} />
+                    <Icon name={navIcon[key]} className={camera ? 'size-7' : undefined} />
                   </span>
                   {tShort(key)}
                 </Link>
