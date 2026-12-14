@@ -42,9 +42,67 @@ Rancangan awal ada di [docs/BacaRuang-brief.md](docs/BacaRuang-brief.md). Versi 
 
 ## Fitur lain
 
-- **Peta & Rute** (`/id/map`): pilih posisi awal dan tujuan, lalu dapatkan petunjuk belok kiri dan kanan antar lantai, tanpa tangga secara bawaan. Petunjuk bisa dibacakan.
-- **Minta Bantuan dan SOS**: permintaan masuk ke antrean satpam. Satpam dapat menerima, memperbarui status, dan melihat rute ke lokasi.
-- **Status Fasilitas, Lapor Kendala, Profil, dan Admin** untuk pengelola gedung.
+| Fitur | Alamat | Status |
+|---|---|---|
+| Peta & Rute | `/id/map` | Berfungsi; jalur masih perkiraan |
+| Minta Bantuan | `/id/help` | Berfungsi |
+| SOS Darurat | `/id/sos` | Berfungsi; tanpa notifikasi ke ponsel |
+| Permintaan saya | `/id/requests` | Berfungsi |
+| Antrean Satpam | `/id/guard` | Berfungsi |
+| Titik QR/NFC | `/id/p/<kode>` | Berfungsi |
+| Simulasi lokasi Wi-Fi | `/id/map` | Simulasi |
+| Status Fasilitas | `/id/facilities` | Data contoh tetap |
+| Dasbor Pengelola | `/id/admin` | Berfungsi |
+| Registri Zona & Titik | `/id/admin/zones` | Hanya bisa dilihat |
+| Lapor Kendala | `/id/report` | Tampilan demo, laporan tidak disimpan |
+| Profil Aksesibilitas | `/id/profile` | Tampilan demo, pilihan tidak disimpan |
+
+### Peta & Rute
+
+- Pilih **Dari** dan **Ke**, lalu dapatkan petunjuk belok kiri dan kanan, termasuk perpindahan lantai.
+- Secara bawaan **tanpa tangga**: hanya lewat lift dan ramp. Lift yang rusak dihindari.
+- Rute digambar di denah dengan tanda **A** (awal) dan **B** (tujuan).
+- Petunjuk bisa dibacakan dengan tombol **Bacakan**.
+- Ruangan bisa diketuk langsung di denah: **Mulai dari sini** atau **Ke sini**.
+- Ada pencarian ruangan, pilihan lantai, dan tombol perbesar.
+
+### Minta Bantuan
+
+- Jenis bantuan: dorong kursi roda, naik atau turun tangga, pendampingan, medis ringan, dan lainnya.
+- Lokasi terisi otomatis dari titik QR atau simulasi Wi-Fi, dan bisa diganti sendiri.
+- Permintaan diarahkan ke satpam di lantai yang sama dengan beban paling sedikit.
+- Status bisa dipantau: terkirim, diterima, dalam perjalanan, tiba, selesai. Permintaan bisa dibatalkan.
+- Bisa dipakai tanpa masuk akun.
+
+### SOS Darurat
+
+- Tahan tombol 1,5 detik agar tidak terkirim tanpa sengaja. Bisa lewat keyboard.
+- Muncul paling atas di antrean semua satpam, walaupun lokasi belum diketahui.
+
+### Antrean Satpam
+
+- Menampilkan pemohon, kebutuhan aksesibilitas, lokasi beserta tingkat keyakinannya, catatan, dan sudah berapa lama permintaan dikirim.
+- Satpam menekan **Terima**, **Menuju lokasi**, **Sudah tiba**, lalu **Selesaikan**.
+- Tombol **Lihat rute ke lokasi** membuka peta.
+- Halaman diperbarui otomatis setiap 5 detik.
+
+### Lokasi
+
+- **Titik QR/NFC**: memindai plat di gedung membuka halaman yang sudah tahu posisinya, tanpa perlu memasang aplikasi.
+- **Simulasi Wi-Fi**: memilih Wi-Fi ruangan untuk meniru penentuan lokasi. Browser tidak bisa membaca Wi-Fi yang sebenarnya.
+
+### Untuk pengelola gedung
+
+- Ringkasan jumlah permintaan, waktu respons satpam, dan zona yang paling sering meminta bantuan.
+- Tombol untuk menambah data contoh atau mengosongkan data.
+- Daftar ruangan, titik QR/NFC, dan titik akses.
+- Status lift, ramp, toilet aksesibel, dan pintu otomatis.
+
+### Umum
+
+- Bahasa Indonesia dan Inggris.
+- Bisa dipasang di ponsel sebagai aplikasi web (PWA), dengan halaman khusus saat luring.
+- Bisa dipakai dengan keyboard, ada tautan lewati ke konten, ukuran tombol minimal 44 px, dan kontras warna diuji otomatis.
 
 ## Menjalankan di komputer
 
@@ -132,6 +190,8 @@ Untuk mengukur akurasi baca pada foto asli, siapkan folder berisi foto dan `labe
 **Data demo**
 
 - Akun tidak memakai kata sandi, dan permintaan bantuan disimpan di berkas. Di Vercel, data itu tidak dibagi antar instance server.
+- SOS dan permintaan bantuan hanya muncul di antrean; tidak ada notifikasi yang dikirim ke ponsel satpam.
+- Halaman Lapor Kendala dan Profil menampilkan pesan seolah tersimpan atau diterapkan, padahal belum.
 
 ## Struktur proyek
 
