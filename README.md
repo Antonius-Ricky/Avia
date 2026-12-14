@@ -44,65 +44,199 @@ Rancangan awal ada di [docs/BacaRuang-brief.md](docs/BacaRuang-brief.md). Versi 
 
 | Fitur | Alamat | Status |
 |---|---|---|
-| Peta & Rute | `/id/map` | Berfungsi; jalur masih perkiraan |
-| Minta Bantuan | `/id/help` | Berfungsi |
-| SOS Darurat | `/id/sos` | Berfungsi; tanpa notifikasi ke ponsel |
-| Permintaan saya | `/id/requests` | Berfungsi |
-| Antrean Satpam | `/id/guard` | Berfungsi |
-| Titik QR/NFC | `/id/p/<kode>` | Berfungsi |
-| Simulasi lokasi Wi-Fi | `/id/map` | Simulasi |
-| Status Fasilitas | `/id/facilities` | Data contoh tetap |
-| Dasbor Pengelola | `/id/admin` | Berfungsi |
-| Registri Zona & Titik | `/id/admin/zones` | Hanya bisa dilihat |
-| Lapor Kendala | `/id/report` | Tampilan demo, laporan tidak disimpan |
-| Profil Aksesibilitas | `/id/profile` | Tampilan demo, pilihan tidak disimpan |
+| [Masuk dengan akun demo](#masuk-dengan-akun-demo) | `/id/login` | Berfungsi |
+| [Beranda](#beranda) | `/id` | Berfungsi |
+| [Peta & Rute](#peta--rute) | `/id/map` | Berfungsi; jalur masih perkiraan |
+| [Titik QR/NFC](#titik-qrnfc) | `/id/p/<kode>` | Berfungsi |
+| [Simulasi Wi-Fi](#simulasi-wi-fi) | `/id/map` | Simulasi |
+| [Minta Bantuan](#minta-bantuan) | `/id/help` | Berfungsi |
+| [SOS Darurat](#sos-darurat) | `/id/sos` | Berfungsi; tanpa notifikasi ke ponsel |
+| [Status permintaan](#status-permintaan) | `/id/requests/<nomor>` | Berfungsi |
+| [Permintaan saya](#permintaan-saya) | `/id/requests` | Berfungsi |
+| [Antrean Satpam](#antrean-satpam) | `/id/guard` | Berfungsi |
+| [Status Fasilitas](#status-fasilitas) | `/id/facilities` | Data contoh tetap |
+| [Lapor Kendala](#lapor-kendala) | `/id/report` | Tampilan demo, laporan tidak disimpan |
+| [Profil Aksesibilitas](#profil-aksesibilitas) | `/id/profile` | Tampilan demo, pilihan tidak disimpan |
+| [Dasbor Pengelola Gedung](#dasbor-pengelola-gedung) | `/id/admin` | Berfungsi |
+| [Registri Zona & Titik](#registri-zona--titik) | `/id/admin/zones` | Hanya bisa dilihat |
+| [Bahasa Inggris](#bahasa-inggris) | `/en` | Berfungsi |
+| [Aplikasi ponsel dan mode luring](#aplikasi-ponsel-dan-mode-luring) | `/id/offline` | Dasar |
+
+### Masuk dengan akun demo
+
+`/id/login` · Berfungsi
+
+<img src="docs/images/masuk.png" alt="Daftar akun demo yang dikelompokkan menurut peran" width="300">
+
+- Cukup klik nama untuk masuk, tanpa kata sandi.
+- Ada akun pengguna dengan berbagai kebutuhan, satpam, ruang kontrol, pengelola gedung, teknisi, dan layanan disabilitas.
+- Menu aplikasi menyesuaikan dengan peran akun. Satpam dan ruang kontrol langsung masuk ke antrean permintaan.
+- Semua akun adalah persona fiktif.
+
+### Beranda
+
+`/id` · Berfungsi
+
+<img src="docs/images/beranda.png" alt="Beranda dengan tombol Minta Bantuan, SOS, dan Baca arah" width="300">
+
+- Menampilkan nama pengguna dan lokasi yang terdeteksi.
+- Tombol besar **Minta Bantuan**, **SOS Darurat**, dan **Baca arah**.
+- Permintaan yang sedang berjalan, akses cepat, peringatan fasilitas rusak, dan ringkasan profil.
+- Satpam melihat jumlah permintaan yang menunggu.
 
 ### Peta & Rute
+
+`/id/map` · Berfungsi; jalur masih perkiraan
+
+<img src="docs/images/peta-rute.png" alt="Rute dari Lift Barat ke Ruang K1D digambar di denah, dengan petunjuk jalan di kiri" width="800">
 
 - Pilih **Dari** dan **Ke**, lalu dapatkan petunjuk belok kiri dan kanan, termasuk perpindahan lantai.
 - Secara bawaan **tanpa tangga**: hanya lewat lift dan ramp. Lift yang rusak dihindari.
 - Rute digambar di denah dengan tanda **A** (awal) dan **B** (tujuan).
 - Petunjuk bisa dibacakan dengan tombol **Bacakan**.
-- Ruangan bisa diketuk langsung di denah: **Mulai dari sini** atau **Ke sini**.
+- Ruangan bisa diketuk di denah, lalu pilih **Mulai dari sini** atau **Ke sini**.
 - Ada pencarian ruangan, pilihan lantai, dan tombol perbesar.
+
+### Titik QR/NFC
+
+`/id/p/<kode>` · Berfungsi
+
+<img src="docs/images/titik-qr.png" alt="Halaman hasil pindai plat QR di Lift Barat Lantai 3" width="300">
+
+- Memindai plat di gedung membuka halaman yang sudah tahu posisi pengguna.
+- Tidak perlu memasang aplikasi atau masuk akun.
+- Tombol **Minta bantuan** mengisi lokasi itu ke formulir bantuan.
+
+### Simulasi Wi-Fi
+
+`/id/map` · Simulasi
+
+<img src="docs/images/simulasi-wifi.png" alt="Panel simulasi Wi-Fi yang tersambung ke ruang L1C" width="300">
+
+- Meniru absensi Wi-Fi kampus: Wi-Fi ruangan yang dipilih menentukan lokasi pengguna.
+- Lokasi ini dipakai di beranda, formulir bantuan, SOS, dan sebagai titik awal rute.
+- Ini simulasi, karena browser tidak bisa membaca Wi-Fi yang sebenarnya.
 
 ### Minta Bantuan
 
-- Jenis bantuan: dorong kursi roda, naik atau turun tangga, pendampingan, medis ringan, dan lainnya.
+`/id/help` · Berfungsi
+
+<img src="docs/images/minta-bantuan.png" alt="Formulir bantuan dengan pilihan jenis bantuan" width="300">
+
+- Jenis bantuan: dorong kursi roda, naik atau turun tangga, pendampingan, medis, dan lainnya.
 - Lokasi terisi otomatis dari titik QR atau simulasi Wi-Fi, dan bisa diganti sendiri.
+- Bisa menambahkan catatan.
 - Permintaan diarahkan ke satpam di lantai yang sama dengan beban paling sedikit.
-- Status bisa dipantau: terkirim, diterima, dalam perjalanan, tiba, selesai. Permintaan bisa dibatalkan.
 - Bisa dipakai tanpa masuk akun.
 
 ### SOS Darurat
 
-- Tahan tombol 1,5 detik agar tidak terkirim tanpa sengaja. Bisa lewat keyboard.
+`/id/sos` · Berfungsi; tanpa notifikasi ke ponsel
+
+<img src="docs/images/sos.png" alt="Tombol SOS bulat di halaman merah, dengan daftar penerima" width="300">
+
+- Tahan tombol 1,5 detik agar tidak terkirim tanpa sengaja. Bisa juga lewat keyboard.
 - Muncul paling atas di antrean semua satpam, walaupun lokasi belum diketahui.
 
+### Status permintaan
+
+`/id/requests/<nomor>` · Berfungsi
+
+<img src="docs/images/status-permintaan.png" alt="Tahapan permintaan dari terkirim sampai selesai" width="300">
+
+- Tahapan: terkirim, diterima, menuju lokasi, tiba, selesai, lengkap dengan jamnya.
+- Menampilkan nama satpam yang menangani.
+- Pengguna bisa membatalkan, atau mengonfirmasi selesai setelah satpam tiba.
+- Diperbarui otomatis.
+
+### Permintaan saya
+
+`/id/requests` · Berfungsi
+
+<img src="docs/images/permintaan-saya.png" alt="Daftar permintaan bantuan milik pengguna" width="300">
+
+- Daftar semua permintaan yang dikirim pengguna beserta statusnya.
+- Ketuk satu permintaan untuk melihat tahapannya.
+
 ### Antrean Satpam
+
+`/id/guard` · Berfungsi
+
+<img src="docs/images/antrean-satpam.png" alt="Kartu permintaan bantuan di aplikasi satpam" width="300">
 
 - Menampilkan pemohon, kebutuhan aksesibilitas, lokasi beserta tingkat keyakinannya, catatan, dan sudah berapa lama permintaan dikirim.
 - Satpam menekan **Terima**, **Menuju lokasi**, **Sudah tiba**, lalu **Selesaikan**.
 - Tombol **Lihat rute ke lokasi** membuka peta.
-- Halaman diperbarui otomatis setiap 5 detik.
+- Diperbarui otomatis setiap 5 detik.
 
-### Lokasi
+### Status Fasilitas
 
-- **Titik QR/NFC**: memindai plat di gedung membuka halaman yang sudah tahu posisinya, tanpa perlu memasang aplikasi.
-- **Simulasi Wi-Fi**: memilih Wi-Fi ruangan untuk meniru penentuan lokasi. Browser tidak bisa membaca Wi-Fi yang sebenarnya.
+`/id/facilities` · Data contoh tetap
 
-### Untuk pengelola gedung
+<img src="docs/images/status-fasilitas.png" alt="Daftar lift, ramp, toilet, dan pintu beserta statusnya" width="300">
 
-- Ringkasan jumlah permintaan, waktu respons satpam, dan zona yang paling sering meminta bantuan.
-- Tombol untuk menambah data contoh atau mengosongkan data.
-- Daftar ruangan, titik QR/NFC, dan titik akses.
-- Status lift, ramp, toilet aksesibel, dan pintu otomatis.
+- Status lift, ramp, toilet aksesibel, dan pintu otomatis. Yang rusak ditampilkan paling atas.
+- Lift yang rusak tidak dilewati oleh rute.
 
-### Umum
+### Lapor Kendala
 
-- Bahasa Indonesia dan Inggris.
-- Bisa dipasang di ponsel sebagai aplikasi web (PWA), dengan halaman khusus saat luring.
-- Bisa dipakai dengan keyboard, ada tautan lewati ke konten, ukuran tombol minimal 44 px, dan kontras warna diuji otomatis.
+`/id/report` · Tampilan demo, laporan tidak disimpan
+
+<img src="docs/images/lapor-kendala.png" alt="Formulir laporan hambatan aksesibilitas" width="300">
+
+- Pilih jenis masalah, ceritakan, pilih lokasi dan tingkat keparahan.
+- Saat ini hanya contoh tampilan: nomor tiketnya acak dan laporan tidak dikirim ke mana pun.
+
+### Profil Aksesibilitas
+
+`/id/profile` · Tampilan demo, pilihan tidak disimpan
+
+<img src="docs/images/profil.png" alt="Profil pengguna dengan pilihan kebutuhan aksesibilitas" width="300">
+
+- Identitas, kebutuhan aksesibilitas, pengaturan tampilan, dan keselamatan.
+- Saat ini perubahan belum disimpan dan belum mengubah tampilan atau rute.
+
+### Dasbor Pengelola Gedung
+
+`/id/admin` · Berfungsi
+
+<img src="docs/images/dasbor-pengelola.png" alt="Dasbor dengan ringkasan permintaan, zona tersering, dan waktu respons satpam" width="800">
+
+- Ringkasan permintaan, median waktu diterima dan selesai, serta fasilitas bermasalah.
+- Zona yang paling sering meminta bantuan, dan waktu respons tiap satpam.
+- Tabel permintaan terbaru dan status fasilitas.
+- Tombol **Tambah data contoh** dan **Kosongkan data** untuk demo.
+
+*Angka pada gambar berasal dari data contoh.*
+
+### Registri Zona & Titik
+
+`/id/admin/zones` · Hanya bisa dilihat
+
+<img src="docs/images/registri-zona.png" alt="Tabel zona per lantai" width="800">
+
+- Daftar semua zona per lantai, plat QR/NFC, dan pemetaan titik akses Wi-Fi.
+
+### Bahasa Inggris
+
+`/en` · Berfungsi
+
+<img src="docs/images/bahasa-inggris.png" alt="Beranda dalam bahasa Inggris" width="300">
+
+- Semua halaman tersedia dalam Bahasa Indonesia dan Inggris. Pilih bahasa di bagian atas.
+
+### Aplikasi ponsel dan mode luring
+
+`/id/offline` · Dasar
+
+<img src="docs/images/luring.png" alt="Halaman yang tampil saat tidak ada koneksi" width="300">
+
+- Avia bisa dipasang di layar utama ponsel sebagai aplikasi web (PWA), pada versi produksi.
+- Tanpa internet, muncul halaman luring sederhana yang saat ini hanya berisi nama aplikasi.
+
+### Aksesibilitas
+
+Bisa dipakai dengan keyboard, ada tautan lewati ke konten, ukuran tombol minimal 44 px, dan kontras warna diuji otomatis.
 
 ## Menjalankan di komputer
 
